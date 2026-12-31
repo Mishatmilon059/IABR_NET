@@ -1,0 +1,33 @@
+{
+ "stage1 only (T/2)": 0.162,
+ "classical 1 round": 0.456,
+ "classical 4 rounds": 0.466,
+ "net top3": 0.476,
+ "net top4": 0.504,
+ "net top6": 0.5,
+ "net top3 then 4 rounds": 0.487,
+ "net top4 then 2 rounds": 0.567,
+ "ORACLE": 0.823,
+ "CI vs classical 4 rounds": {
+  "net top3": [
+   -0.017,
+   0.037
+  ],
+  "net top4": [
+   0.011,
+   0.063
+  ],
+  "net top6": [
+   0.008,
+   0.06
+  ],
+  "net top3 then 4 rounds": [
+   -0.003,
+   0.045
+  ],
+  "net top4 then 2 rounds": [
+   0.075,
+   0.123
+  ]
+ }
+}

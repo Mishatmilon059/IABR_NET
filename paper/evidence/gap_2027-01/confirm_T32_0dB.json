@@ -1,0 +1,17 @@
+{
+ "stage1 only (T/2)": 0.071,
+ "classical 1 round": 0.227,
+ "classical 2 rounds": 0.29,
+ "classical 4 rounds": 0.262,
+ "NOMP top4 then 2 rounds": 0.272,
+ "MF top4 then 2 rounds": 0.299,
+ "MF top6 then 2 rounds": 0.293,
+ "net top4 then 2 rounds": 0.322,
+ "ORACLE": 0.694,
+ "CI vs MF top4 then 2 rounds": {
+  "net top4 then 2 rounds": [
+   0.004,
+   0.042
+  ]
+ }
+}

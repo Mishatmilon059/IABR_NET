@@ -1,0 +1,14 @@
+{
+ "point half r4": 0.725,
+ "hedge L+2 half r4": 0.716,
+ "hedge L+3 quarter r6": 0.675,
+ "boot3 half r4": 0.641,
+ "boot3 quarter r6": 0.6,
+ "boot3 70% r3": 0.612,
+ "ORACLE": 0.835,
+ "best": "point half r4",
+ "ci ORACLE-best": [
+  0.078,
+  0.142
+ ]
+}

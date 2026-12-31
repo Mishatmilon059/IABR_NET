@@ -1,0 +1,3 @@
+0 32 63s {'point half r4': 0.259, 'hedge L+2 half r4': 0.221, 'hedge L+3 quarter r6': 0.172, 'boot3 half r4': 0.195, 'boot3 quarter r6': 0.162, 'boot3 70% r3': 0.236, 'ORACLE': 0.689, 'best': 'point half r4', 'ci ORACLE-best': [0.394, 0.464]}
+0 64 62s {'point half r4': 0.52, 'hedge L+2 half r4': 0.454, 'hedge L+3 quarter r6': 0.412, 'boot3 half r4': 0.433, 'boot3 quarter r6': 0.372, 'boot3 70% r3': 0.444, 'ORACLE': 0.778, 'best': 'point half r4', 'ci ORACLE-best': [0.225, 0.293]}
+0 128 69s {'point half r4': 0.725, 'hedge L+2 half r4': 0.716, 'hedge L+3 quarter r6': 0.675, 'boot3 half r4': 0.641, 'boot3 quarter r6': 0.6, 'boot3 70% r3': 0.612, 'ORACLE': 0.835, 'best': 'point half r4', 'ci ORACLE-best': [0.078, 0.142]}

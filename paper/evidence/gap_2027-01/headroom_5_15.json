@@ -1,0 +1,146 @@
+{
+ "5dB T32": {
+  "DFT subset NOMP": 0.16133333333333333,
+  "random NOMP": 0.424,
+  "random multistart": 0.43733333333333335,
+  "random truth-seeded": 0.5533333333333333,
+  "adaptive 1 round": 0.44133333333333336,
+  "adaptive 4 rounds": 0.48,
+  "ORACLE pointing": 0.816,
+  "search_loss_frac": 0.036,
+  "ci oracle-adaptive4": [
+   0.307,
+   0.368
+  ],
+  "ci adaptive4-multistart": [
+   0.009,
+   0.075
+  ]
+ },
+ "5dB T64": {
+  "DFT subset NOMP": 0.362,
+  "random NOMP": 0.6386666666666667,
+  "random multistart": 0.6366666666666667,
+  "random truth-seeded": 0.6773333333333333,
+  "adaptive 1 round": 0.7233333333333334,
+  "adaptive 4 rounds": 0.718,
+  "ORACLE pointing": 0.8813333333333333,
+  "search_loss_frac": 0.008,
+  "ci oracle-adaptive4": [
+   0.137,
+   0.189
+  ],
+  "ci adaptive4-multistart": [
+   0.054,
+   0.11
+  ]
+ },
+ "5dB T128": {
+  "DFT subset NOMP": 0.5813333333333334,
+  "random NOMP": 0.756,
+  "random multistart": 0.7566666666666667,
+  "random truth-seeded": 0.7726666666666666,
+  "adaptive 1 round": 0.8466666666666667,
+  "adaptive 4 rounds": 0.872,
+  "ORACLE pointing": 0.9093333333333333,
+  "search_loss_frac": 0.0,
+  "ci oracle-adaptive4": [
+   0.019,
+   0.055
+  ],
+  "ci adaptive4-multistart": [
+   0.095,
+   0.135
+  ]
+ },
+ "5dB T256": {
+  "DFT subset NOMP": 0.818,
+  "random NOMP": 0.8273333333333334,
+  "random multistart": 0.8273333333333334,
+  "random truth-seeded": 0.8366666666666667,
+  "adaptive 1 round": 0.904,
+  "adaptive 4 rounds": 0.9126666666666666,
+  "ORACLE pointing": 0.938,
+  "search_loss_frac": 0.0,
+  "ci oracle-adaptive4": [
+   0.009,
+   0.043
+  ],
+  "ci adaptive4-multistart": [
+   0.069,
+   0.104
+  ]
+ },
+ "15dB T32": {
+  "DFT subset NOMP": 0.424,
+  "random NOMP": 0.8086666666666666,
+  "random multistart": 0.814,
+  "random truth-seeded": 0.824,
+  "adaptive 1 round": 0.8593333333333333,
+  "adaptive 4 rounds": 0.81,
+  "ORACLE pointing": 0.9493333333333334,
+  "search_loss_frac": 0.012,
+  "ci oracle-adaptive4": [
+   0.117,
+   0.163
+  ],
+  "ci adaptive4-multistart": [
+   -0.029,
+   0.02
+  ]
+ },
+ "15dB T64": {
+  "DFT subset NOMP": 0.6706666666666666,
+  "random NOMP": 0.8926666666666667,
+  "random multistart": 0.8926666666666667,
+  "random truth-seeded": 0.8993333333333333,
+  "adaptive 1 round": 0.9446666666666667,
+  "adaptive 4 rounds": 0.922,
+  "ORACLE pointing": 0.9653333333333334,
+  "search_loss_frac": 0.008,
+  "ci oracle-adaptive4": [
+   0.029,
+   0.057
+  ],
+  "ci adaptive4-multistart": [
+   0.013,
+   0.045
+  ]
+ },
+ "15dB T128": {
+  "DFT subset NOMP": 0.8233333333333334,
+  "random NOMP": 0.9306666666666666,
+  "random multistart": 0.9306666666666666,
+  "random truth-seeded": 0.9313333333333333,
+  "adaptive 1 round": 0.966,
+  "adaptive 4 rounds": 0.976,
+  "ORACLE pointing": 0.9806666666666667,
+  "search_loss_frac": 0.0,
+  "ci oracle-adaptive4": [
+   -0.004,
+   0.014
+  ],
+  "ci adaptive4-multistart": [
+   0.032,
+   0.059
+  ]
+ },
+ "15dB T256": {
+  "DFT subset NOMP": 0.9413333333333334,
+  "random NOMP": 0.9406666666666667,
+  "random multistart": 0.9406666666666667,
+  "random truth-seeded": 0.9433333333333334,
+  "adaptive 1 round": 0.9726666666666667,
+  "adaptive 4 rounds": 0.978,
+  "ORACLE pointing": 0.9853333333333333,
+  "search_loss_frac": 0.004,
+  "ci oracle-adaptive4": [
+   0.0,
+   0.016
+  ],
+  "ci adaptive4-multistart": [
+   0.024,
+   0.051
+  ]
+ }
+}
