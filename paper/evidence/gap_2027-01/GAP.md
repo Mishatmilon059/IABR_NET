@@ -42,7 +42,12 @@ The network is told the noise level; the classical pointing rules are not. It on
 - Jiang & Yu, arXiv 2403.00134: learned, both ends; outputs precoders/combiners.
 - arXiv 2311.15292: learned, both ends, near field, LoS only.
 - Lloria et al. TVT 2026: per-path AoA/AoD, full fixed 256-beam sweep.
-UNREAD, must be checked before claiming novelty: Zhang/Yu/Zhu/Evans SPAWC 2025; Cheng et al. TWC 2024 (multi-source AoA tracking); Pote & Rao; Khirwadkar et al. 2025/2026.
+- Khirwadkar, Rao, Pal, ICASSP 2025: learned, adaptive, multipath, per-path AoA; receive side only, on-grid. **Most dangerous.**
+- Zhang, Yu, Zhu, Evans, SPAWC 2025: learned transformer, both ends, multipath; beamforming gain only.
+- Ghaddar, Attiah, Yu, arXiv 2604.17582: both ends adaptive, multi-target; not learned, monostatic.
+- Cheng et al., TWC 2024 (abstract only): learned beams + MUSIC, multi-source AoA. So "learned beams + classical decoder" alone is NOT novel.
+Defensible wording: learned sequential design of BOTH beams for per-path joint AoA-AoD recovery in multipath with a gridless NOMP decoder under few pilots.
+Still needed for the paper: a NON-ADAPTIVE learned codebook arm, and beams trained for gain (ping-pong style) as baselines.
 Parts of the above were read as model-extracted summaries; re-check in the PDFs before quoting.
 
 ## 5. Go / no-go gate (fixed before the full training)
