@@ -90,7 +90,7 @@ def train(net,ema,mins,e2e,bs,lr,tag,out,seed):
     ps=[p for n_,p in net.named_parameters() if e2e or not n_.startswith('b')]; opt=torch.optim.AdamW(ps,lr,weight_decay=1e-4,betas=(.9,.98)); sca=torch.amp.GradScaler('cuda',enabled=dev=='cuda'); t0=time.time(); k=0; log=[]; r=np.random.default_rng([seed,e2e])
     while (e:=(time.time()-t0)/60/mins)<1:
         for q in opt.param_groups: q['lr']=lr*min(1,(k+1)/500)*(.02+.98*.5*(1+math.cos(math.pi*e)))
-        T=int(r.choice([32,64])); T0=int(r.choice([8,16,24] if T==32 else [16,24,32,48])); m=int(r.choice([4,8] if T==32 else [8,16])); ms=[m]*((T-T0)//m); ms=ms or [T-T0]
+        T=int(r.choice([32,64])); T0=int(r.choice([8,16,24] if T==32 else [16,24,32,48])); m=int(r.choice([8,16] if T==32 else [16,24])); ms=[m]*((T-T0)//m); ms=ms or [T-T0]   # few, larger rounds: about 2x more steps per minute
         if (T-T0)%m and ms: ms[-1]+=(T-T0)-sum(ms)
         K=int(r.choice([3,4,6,8])); sc=scenes(bs); kn=torch.rand(bs,1,device=dev)<.5; Ls=rollout(net,sc,T0,ms,K,e2e,kn,label(*sc[:2]))[4]
         L=(Ls[-1]+.3*sum(Ls[:-1])/max(len(Ls)-1,1)) if e2e else sum(Ls)/len(Ls); opt.zero_grad(); sca.scale(L).backward(); sca.unscale_(opt); gn=nn.utils.clip_grad_norm_(ps,1.); sca.step(opt); sca.update(); k+=1; log.append(Ls[-1].item())

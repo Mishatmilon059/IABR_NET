@@ -4,3 +4,4 @@
 - Same test scenes (1000 per cell, seeds 850000+snr), same NOMP decoder, same T for all arms. Scored with the benchmark authors' scorer.
 - GO: mean over 3 seeds >= best classical +0.05 Pd with paired CI excluding 0 in >= 3 of 6 cells {0,5,10 dB} x {32,64}, and never significantly worse. Otherwise NO-GO.
 - Secondary: sigma-blind network; -5 and 15 dB; T vs 256-beam full sweep.
+- Amendment before any trained-network result (after a 1-minute GPU smoke run with 47 untrained steps): larger rounds (m = 8/16 at T=32, 16/24 at T=64) for speed, 240 + 200 min training, seeds 0 and 1 first. Seed 2 follows unless both seeds clearly miss the gate. Gate unchanged.
