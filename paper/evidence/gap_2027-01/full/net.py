@@ -68,12 +68,12 @@ def peaks(L,K):
     return torch.stack(U,1),torch.stack(V,1)
 def rollout(net,sc,T0,ms,K,e2e,known,lab=None):
     ck=(lambda f,*a:checkpoint(f,*a,use_reentrant=False)) if lab is not None else (lambda f,*a:f(*a)); u,v,x,s=sc; W,F=net.first(len(u),T0); y=measure(W,F,u,v,x,s); Ls=[]
-    for m in list(ms)+[0]:
+    for j,m in enumerate(list(ms)+[0]):
         L,h=ck(net,W,F,y,s,known)
         if lab is not None: Ls.append(-torch.log_softmax(L,1).gather(1,lab).mean())
         if m==0: return W,F,y,L,Ls
         a,b=ck(net.beams,h,*peaks(L,K),m,e2e); W,F,y=torch.cat([W,a],1),torch.cat([F,b],1),torch.cat([y,measure(a,b,u,v,x,s)],1)
-        if lab is None and m==ms[-1]: return W,F,y,L,Ls              # inference: no map needed after the last beams
+        if lab is None and j==len(ms)-1: return W,F,y,L,Ls              # inference: no map needed after the last beams
 def _fin(a): e=nomp(*a[:3]); return e[0],e[1],quick_pd(e,a[3],a[4])
 def _est(a): return nomp(*a)[:2]
 @torch.no_grad()
@@ -85,6 +85,7 @@ def evaluate(net,bank,split,snr,cfg,N,pool,known,seed=0):
     if last:                                                         # last round aimed by the NOMP estimate instead of the network
         E=pool.map(_est,list(zip(c(y),c(W),c(F))),chunksize=8); pu,pv=[torch.tensor(np.array([e[q] for e in E]),device=dev,dtype=torch.float32) for q in(0,1)]
         a,b=net.beams(None,pu,pv,ms[-1],False); y=torch.cat([y,measure(a,b,*sc)],1); W,F=torch.cat([W,a],1),torch.cat([F,b],1)
+    assert W.shape[1]==T0+sum(ms),(W.shape,cfg)
     return pool.map(_fin,list(zip(c(y),c(W),c(F),U,V)),chunksize=8)
 def train(net,ema,mins,e2e,bs,lr,tag,out,seed):
     ps=[p for n_,p in net.named_parameters() if e2e or not n_.startswith('b')]; opt=torch.optim.AdamW(ps,lr,weight_decay=1e-4,betas=(.9,.98)); sca=torch.amp.GradScaler('cuda',enabled=dev=='cuda'); t0=time.time(); k=0; log=[]; r=np.random.default_rng([seed,e2e])
