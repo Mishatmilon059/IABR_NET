@@ -11,3 +11,9 @@ What was seen: phase B, 2 seeds, wins 3 of 6 cells by +0.056 to +0.067 (barely o
 - Bug found in `rollout` at inference: schedules with several equal rounds stopped after the first one, so those schedules were scored with FEWER pilots than T. The two schedules that were selected and tested used exactly T pilots, so the numbers above are valid. Training was not affected. Other schedules were unfairly handicapped on validation, so the schedule is re-selected on validation with the fixed code, now with an assert on the pilot count.
 - Because the first bank has been looked at, the FINAL gate is judged on fresh scenes (bank2, split test2, seeds 860000+snr, 2000 per SNR), 3 seeds, phase B, sigma known, same rule (>= +0.05, CI excludes 0, in >= 3 of 6 cells, no significant loss), against the best purely classical arm chosen earlier on validation.
 - Attribution controls (reported whatever they show): (1) classical adaptive rules started from the network's LEARNED first-round codebook, 162 configs tuned on validation; (2) a NON-ADAPTIVE fully learned codebook of T beams + NOMP, one seed. If (1) reaches the network, the gain comes from the codebook and not from learned adaptation, and the claim must change.
+
+## Amendment 3 (1 Jan 2027, before any test2 result was seen)
+The weekly Kaggle GPU quota (30 h) could not hold the 8 h confirmation run, so the owner asked for a short run now and the full run later on other hardware. `iabr-probing-net2` was stopped; no output was read from it.
+- Short run (`k_net_short.py`): seeds 0 and 1 (already trained) on the fresh 2000 scenes per SNR, plus the non-adaptive learned codebook control trained for 90 min instead of 200 min.
+- Seed 2 is postponed. The 3-seed gate is therefore NOT decided by this run; its result is an estimate of the gain only.
+- The shorter training can only weaken the non-adaptive control, so a small network advantage over it is not conclusive.
