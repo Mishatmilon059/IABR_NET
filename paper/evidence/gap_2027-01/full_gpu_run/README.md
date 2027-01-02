@@ -48,3 +48,10 @@ python run_all.py status
 
 শেষ হলে `results_to_send.zip` তৈরি হয়। **এই একটা file এনে দিলেই হবে।**
 মাঝপথে table দেখতে: `python score.py results`
+
+## GPU পরীক্ষার ফল (2 Jan 2027, Kaggle Tesla T4)
+
+- `check_resume.py`, `run_all.py smoke`, `run_all.py bench` তিনটাই পাশ করেছে। মাঝপথে থামিয়ে আবার চালালে weight-এর সর্বোচ্চ পার্থক্য 3.3e-07।
+- T4-এ training-এর গতি মিনিটে 57-58 ধাপ। একটা seed প্রায় 20.4 ঘণ্টা, তিনটা seed আর fixed-beam control মিলিয়ে একটা T4-এ প্রায় 67 ঘণ্টা (শুধু training, পরীক্ষা আর classical অংশ বাদে)।
+- একটা training-এ সর্বোচ্চ GPU memory 3.7 GB।
+- অন্য GPU-তে সময় জানতে `python run_all.py bench` চালান।
