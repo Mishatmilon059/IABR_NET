@@ -1,0 +1,4 @@
+results/
+smoke_results/
+*_to_send.zip
+__pycache__/
